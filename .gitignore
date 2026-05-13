@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Simulation outputs (track the template, not individual runs)
+simulations/[0-9]*/
+simulations/2*/
+
+# Temp simulation scripts
+/tmp/mc_sim_*.py
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Logs (local session history)
+logs/
