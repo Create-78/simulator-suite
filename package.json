@@ -1,0 +1,31 @@
+{
+  "name": "simulator-suite-plugin",
+  "version": "1.0.0",
+  "description": "Monte Carlo + customer panel dual-signal simulator for Claude Code. Stress-tests business ideas with probabilistic simulation and synthetic persona deliberation.",
+  "bin": {
+    "simulator-suite-plugin": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "dist/"
+  ],
+  "keywords": [
+    "claude-code",
+    "claude",
+    "ai",
+    "monte-carlo",
+    "simulation",
+    "customer-panel",
+    "business-validation"
+  ],
+  "author": "willmcdermott-crowe",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/willmcdermott-crowe/simulator-suite.git"
+  },
+  "homepage": "https://github.com/willmcdermott-crowe/simulator-suite#readme",
+  "engines": {
+    "node": ">=14"
+  }
+}

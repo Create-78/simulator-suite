@@ -31,22 +31,19 @@ Run them independently or use `/simulate both` to produce a synthesis that bridg
 
 ## Installation
 
-**Requirements:** [Claude Code](https://claude.ai/code), Python 3
+**Requirements:** [Claude Code](https://claude.ai/code), Node.js, Python 3
 
 ```bash
-git clone https://github.com/willmcdermott-crowe/simulator-suite-plugin
-cd simulator-suite
+npx simulator-suite-plugin
 pip install numpy scipy pandas
 ```
 
-### Claude Code
+Run simulations from the current folder. Open it in Claude Code and type `/simulate`.
 
+**Global install** (available in all projects):
 ```bash
-# Project-specific
-cp -r dist/claude-code/.claude your-project/
-
-# Or global (available in all projects)
-cp -r dist/claude-code/.claude/* ~/.claude/
+npx simulator-suite-plugin --global
+pip install numpy scipy pandas
 ```
 
 ### OpenCode
