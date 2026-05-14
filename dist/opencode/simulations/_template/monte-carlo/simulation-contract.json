@@ -1,0 +1,22 @@
+{
+  "_template": true,
+  "test_metadata": {
+    "objective": "{{SIMULATION_OBJECTIVE}}",
+    "methodology": "Monte Carlo simulation with 10,000 iterations",
+    "business_context": "{{BUSINESS_CONTEXT}}",
+    "assumptions": ["{{ASSUMPTION_1}}", "{{ASSUMPTION_2}}"]
+  },
+  "variables": [],
+  "kpis": [],
+  "correlations": {
+    "enabled": false,
+    "method": "none",
+    "correlation_matrix": [],
+    "implementation_required": false
+  },
+  "validation_schema": {
+    "strict_validation": true,
+    "error_on_schema_violation": true,
+    "required_outputs": []
+  }
+}

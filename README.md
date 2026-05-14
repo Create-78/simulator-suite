@@ -36,10 +36,76 @@ Run them independently or use `/simulate both` to produce a synthesis that bridg
 ```bash
 git clone https://github.com/willmcdermott-crowe/simulator-suite-plugin
 cd simulator-suite
-pip install numpy scipy pandas   # Monte Carlo dependency
+pip install numpy scipy pandas
 ```
 
-Open the folder in Claude Code.
+### Claude Code
+
+```bash
+# Project-specific
+cp -r dist/claude-code/.claude your-project/
+
+# Or global (available in all projects)
+cp -r dist/claude-code/.claude/* ~/.claude/
+```
+
+### OpenCode
+
+```bash
+cp -r dist/opencode/.opencode your-project/
+```
+
+### GitHub Copilot
+
+```bash
+cp -r dist/github/.github your-project/
+```
+
+### Gemini CLI
+
+```bash
+cp -r dist/gemini/.gemini your-project/
+```
+
+### Codex CLI
+
+```bash
+cp -r dist/codex/.agents your-project/
+mkdir -p your-project/.codex
+cp -r dist/codex/.codex/agents your-project/.codex/
+```
+
+### Trae
+
+```bash
+cp -r dist/trae/.trae/skills/* ~/.trae/skills/
+```
+
+### Rovo Dev
+
+```bash
+# Project-specific
+cp -r dist/rovo-dev/.rovodev your-project/
+
+# Or global
+cp -r dist/rovo-dev/.rovodev/skills/* ~/.rovodev/skills/
+```
+
+### Qoder
+
+```bash
+# Project-specific
+cp -r dist/qoder/.qoder your-project/
+
+# Or global
+cp -r dist/qoder/.qoder/skills/* ~/.qoder/skills/
+```
+
+### Pi
+
+```bash
+cp -r dist/pi/.pi your-project/
+```
 
 ---
 
