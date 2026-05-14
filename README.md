@@ -1,23 +1,58 @@
 # Simulator Suite
 
-Stress-test business ideas before committing resources. Two complementary modes, one plugin.
+A Claude Code plugin that stress-tests business ideas before you commit resources. Two complementary modes, one command.
 
-| Mode | Question | Method |
-|------|----------|--------|
-| **Monte Carlo** | What are the numbers? What's the probability range? | Probabilistic simulation — 10K+ iterations, KPI distributions, sensitivity ranking |
-| **Customer Panel** | Will anyone buy this? Why or why not? | Synthetic personas — 5-round structured panel, Mom Test discipline, forced rankings |
-
-Run them independently or together. Combined, they give you quantitative signal ("the math says 62% probability of hitting revenue target") and qualitative signal ("3 of 6 personas would block adoption on data risk grounds") — complementary, not redundant.
+```bash
+/simulate
+```
 
 ---
 
-## Quick Start
+## The Problem It Solves
 
-1. **Clone this repo** and open the folder in Claude Code
-2. **Check Monte Carlo dependencies:** `pip install numpy scipy pandas`
-3. **Run:** `/simulate`
+Business ideas get greenlit on conviction rather than signal. Financial models feel rigorous but are really just optimistic assumptions dressed up in a spreadsheet. Customer interviews surface enthusiasm but not the friction that kills adoption after launch. Neither alone is enough — and teams rarely have the time to run both in a way that actually connects.
 
-Claude will ask which mode and guide you from there.
+This plugin runs a probabilistic Monte Carlo simulation and a structured synthetic customer panel against the same concept, then synthesizes where the numbers and the people agree — and where they diverge. Both modes complete automatically. You make one decision at the end.
+
+---
+
+## How It Works
+
+Two modes, run independently or together:
+
+| Mode | Question It Answers | Method |
+|------|-------------------|--------|
+| **Monte Carlo** | What are the probabilities? | 10K+ iterations across correlated variables — KPI distributions, sensitivity rankings, tail risk |
+| **Customer Panel** | Will people buy it, and why not? | 5-round structured discussion with synthetic personas — Mom Test discipline, forced rankings, no oracle-trap language |
+
+Run them independently or use `/simulate both` to produce a synthesis that bridges the two signal types.
+
+---
+
+## Installation
+
+**Requirements:** [Claude Code](https://claude.ai/code), Python 3
+
+```bash
+git clone https://github.com/willmcdermott-crowe/simulator-suite-plugin
+cd simulator-suite
+pip install numpy scipy pandas   # Monte Carlo dependency
+```
+
+Open the folder in Claude Code.
+
+---
+
+## Usage
+
+```bash
+/simulate                    # Guided mode — asks which mode and gathers inputs
+/simulate monte-carlo        # Run Monte Carlo directly
+/simulate panel              # Run Customer Panel directly
+/simulate both               # Run both + synthesis
+```
+
+All outputs save to `simulations/YYYY-MM-DD-[name]/`.
 
 ---
 
@@ -25,89 +60,24 @@ Claude will ask which mode and guide you from there.
 
 ### Monte Carlo
 
-| Output | File | Description |
-|--------|------|-------------|
-| Simulation contract | `simulation-contract.json` | JSON specification: variables, KPIs, distributions, correlations |
-| Simulation code | `simulation.py` | Generated Python script (shown before execution) |
-| Executive report | `executive-report.md` | KPI probabilities, sensitivity rankings, tail risk, actionable takeaways |
-
-**Dependencies:** `numpy`, `scipy`, `pandas`
-**Runtime:** ~5–30 seconds for 10,000 iterations
+| Artifact | What It Contains |
+|----------|-----------------|
+| `simulation-contract.json` | Variables, KPIs, distributions, correlations — the full simulation spec |
+| `simulation.py` | Generated Python — shown to you before execution |
+| `executive-report.md` | KPI probability distributions, sensitivity rankings, tail risk, actionable takeaways |
 
 ### Customer Panel
 
-| Output | File | Description |
-|--------|------|-------------|
-| Panel brief | `panel/panel-brief.md` | What's being evaluated and why |
-| Persona cards | `panel/personas/` | Individual activated persona files |
-| Concept cards | `panel/concepts/` | Stimulus materials |
-| Transcript | `panel/panel-transcript.md` | Full verbatim 5-round discussion |
-| Results | `panel/panel-results.md` | Rankings, consensus map, adoption signals, confidence & limitations |
-
-**Recommended panel size:** 10 personas for a full simulation, 4-6 for lightweight
+| Artifact | What It Contains |
+|----------|-----------------|
+| `panel-brief.md` | What's being evaluated and why |
+| `personas/` | Individual activated persona files |
+| `panel-transcript.md` | Full verbatim 5-round discussion |
+| `panel-results.md` | Forced rankings, consensus map, adoption signals, confidence & limitations |
 
 ### Both Modes Together
 
-When you run Both, outputs land in a shared simulation folder:
-
-```
-simulations/YYYY-MM-DD-[name]/
-├── monte-carlo/
-│   ├── simulation-contract.json
-│   ├── simulation.py
-│   └── executive-report.md
-├── panel/
-│   ├── panel-brief.md
-│   ├── personas/
-│   ├── concepts/
-│   ├── panel-transcript.md
-│   └── panel-results.md
-└── synthesis.md          ← bridges both signal types
-```
-
----
-
-## Commands
-
-| Command | What It Does |
-|---------|-------------|
-| `/simulate` | Main entry point — ask for mode (Monte Carlo / Panel / Both) and run |
-| `/build-personas` | Build activated personas without running a full panel |
-
----
-
-## How `/simulate` Works
-
-1. Asks which mode (or use arguments: `/simulate monte-carlo`, `/simulate panel`, `/simulate both`)
-2. Asks for a short name → creates `simulations/YYYY-MM-DD-[name]/`
-3. Gathers inputs for the chosen mode
-4. Runs the simulation
-5. Saves all outputs to the simulation folder
-6. Offers follow-up: re-run with changes, dive into specific results, or run the complementary mode
-
----
-
-## File Structure
-
-```
-simulator-suite/
-├── CLAUDE.md                          # AI context and constraints
-├── README.md                          # This file
-├── .claude/
-│   ├── commands/
-│   │   ├── simulate.md                # Dispatcher — MC, Panel, or Both
-│   │   └── build-personas.md          # Standalone persona builder
-│   ├── rules/                         # Auto-loaded operating rules
-│   │   ├── simulation-safety.md       # MC execution guardrails
-│   │   └── simulation-guardrails.md   # Panel oracle trap, Mom Test, fidelity
-│   ├── skills/
-│   │   ├── monte-carlo-simulator/     # 7-step MC pipeline + harness.py
-│   │   ├── panel-simulation/          # 5-round panel methodology
-│   │   └── persona-building/          # 8-phase persona construction
-│   └── templates/                     # Document templates
-└── simulations/                       # Your simulation outputs
-    └── _template/                     # Reference structure
-```
+Adds `synthesis.md` — where the quantitative and qualitative signals agree, where they diverge, and what to trust more in each case.
 
 ---
 
@@ -119,50 +89,42 @@ simulator-suite/
 2. **Validate Contract** — Structural check before code generation
 3. **Estimate Distributions** — Beta, Normal, Triangular, Lognormal per variable type
 4. **Generate Python Code** — Standalone script shown to user before execution
-5. **Execute via Harness** — `harness.py` runs code, enforces caps, returns structured JSON
-6. **Analyze Results** — KPI probabilities, sensitivity, tail risk
+5. **Execute via Harness** — `harness.py` runs the code, enforces caps, returns structured JSON
+6. **Analyze Results** — KPI probabilities, Spearman rank sensitivity, tail risk at 5th/95th percentiles
 7. **Write Executive Report** — Neutral, evidence-based, decision-ready
 
-**Technical details:**
-- Correlation method: Gaussian copula (multivariate_normal + inverse CDF)
-- Max iterations: 50,000 (harness-enforced)
-- Max retries on failure: 2
-- Allowed libraries: `numpy`, `scipy`, `pandas` only
+Correlation method: Gaussian copula. Max 50,000 iterations (harness-enforced). Only `numpy`, `scipy`, `pandas` permitted in generated code.
 
 ### Customer Panel — 5 Rounds
 
 | Round | Purpose |
 |-------|---------|
-| **1. Context Setting** | Personas share current challenges and what "great" looks like — no concepts yet |
-| **2. Individual Reactions** | Each persona evaluates each concept (Mom Test discipline: no pitching) |
-| **3. Deep Dive** | Pre-mortem, adoption barriers, combination proposals (top 3 concepts) |
-| **4. Forced Ranking** | Every persona ranks ALL concepts, no ties, trade-off rationale required |
+| **1. Context Setting** | Personas share current challenges — no concepts presented yet |
+| **2. Individual Reactions** | Each persona evaluates each concept independently (Mom Test: no pitching) |
+| **3. Deep Dive** | Pre-mortem, adoption barriers, concept combinations |
+| **4. Forced Ranking** | Every persona ranks all concepts — no ties, trade-off rationale required |
 | **5. Cross-Panel Discussion** | Personas engage each other on disagreements; final verdicts: Advance / Refine / Park / Kill |
 
-**Persona archetypes** (10-persona panel):
-2 Champions, 2 Skeptics, 2 Pragmatists, 2 Strategists, 2 End Customers
+Recommended panel: 6 personas (2 Champions, 2 Skeptics, 2 Pragmatists). Minimum: 2.
 
 ---
 
 ## Guardrails
 
 **Monte Carlo:**
-- Generated code is always shown before execution
-- KPI column names must match contract (snake_case)
-- All simulation output returns a pandas DataFrame — harness handles statistics
+- Generated code is shown before execution — required, not optional
+- Max 50,000 iterations enforced by harness
+- Max 2 retries on failure
+- Only `numpy`, `scipy`, `pandas` permitted in generated code
 
 **Customer Panel:**
-- No oracle-trap language: "customers will..." is prohibited → use "the panel surfaced..."
-- No false consensus — persona agreement must be grounded in their card attributes
-- Every results file requires a Confidence & Limitations section
-- Cheerleading panels flagged (all personas 8+/10, no pushback)
+- Oracle-trap language prohibited: "customers will..." → blocked, use "the panel surfaced..."
+- No false consensus — persona agreement must trace to their card attributes
+- Confidence & Limitations section required in all results files
+- Forced rankings enforce trade-off discipline — no ties permitted
 
 ---
 
-## Tips
+## License
 
-- **Start with Monte Carlo if you have a numerical hypothesis** (adoption rate, revenue target, price sensitivity). It's faster and the contract forces you to make assumptions explicit.
-- **Start with Panel if you're unsure who buys it or why.** Persona building surfaces the stakeholder map before you model numbers.
-- **Run Both for anything you're seriously considering building.** The synthesis doc is where the most useful signal lives — what the numbers say vs. what the people say, and where they diverge.
-- **Treat panel output as hypotheses, not findings.** The panel surfaces what to test with real customers, not what real customers think.
-- **Save your personas.** Activated persona cards can be reused across multiple simulations. Build a library as you go.
+MIT
