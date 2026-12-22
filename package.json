@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "description": "Monte Carlo + customer panel dual-signal simulator for Claude Code. Stress-tests business ideas with probabilistic simulation and synthetic persona deliberation.",
   "bin": {
-    "simulator-suite-plugin": "./bin/install.js"
+    "simulator-suite-plugin": "bin/install.js"
   },
   "files": [
     "bin/",
@@ -22,7 +22,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Create-78/simulator-suite.git"
+    "url": "git+https://github.com/Create-78/simulator-suite.git"
   },
   "homepage": "https://github.com/Create-78/simulator-suite#readme",
   "engines": {
