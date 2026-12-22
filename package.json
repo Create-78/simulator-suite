@@ -18,13 +18,13 @@
     "customer-panel",
     "business-validation"
   ],
-  "author": "willmcdermott-crowe",
+  "author": "Create-78",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/willmcdermott-crowe/simulator-suite.git"
+    "url": "https://github.com/Create-78/simulator-suite.git"
   },
-  "homepage": "https://github.com/willmcdermott-crowe/simulator-suite#readme",
+  "homepage": "https://github.com/Create-78/simulator-suite#readme",
   "engines": {
     "node": ">=14"
   }
