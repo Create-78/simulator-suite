@@ -1,6 +1,6 @@
 {
   "name": "simulator-suite-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Monte Carlo + customer panel dual-signal simulator for Claude Code. Stress-tests business ideas with probabilistic simulation and synthetic persona deliberation.",
   "bin": {
     "simulator-suite-plugin": "./bin/install.js"
